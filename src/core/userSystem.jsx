@@ -1,6 +1,4 @@
-export const userSystem = "MacOs";
-export const appOSVersion = "Windows"
-
+export const appOSVersion = "Mac OS"
 export const detectUserSystem = () => {
     const platform = navigator.platform.toLowerCase();
     if (platform.indexOf("win") !== -1) {
@@ -19,3 +17,4 @@ export const detectUserSystem = () => {
 export const checkOSAndAppVersion = () => {
     return detectUserSystem() === appOSVersion 
 }
+export const userSystem = detectUserSystem();

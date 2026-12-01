@@ -11,7 +11,8 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { homeDir } from '@tauri-apps/api/path';
 import { setAppStorage } from "../../../core/appStorage";
 import { default_userAlias } from "../../../core/appDefaults";
-import { appOSVersion, detectUserSystem, checkOSAndAppVersion } from "../../../core/userSystem";
+import { appOSVersion, detectUserSystem, checkOSAndAppVersion,userSystem } from "../../../core/userSystem";
+import { slashSplit } from "../../../utils/functionHandlers";
 
 export default function StartWindow({setShowStartScreen}) {
 
@@ -33,7 +34,6 @@ export default function StartWindow({setShowStartScreen}) {
     const themeSelectOptions = [{"optionname":"test","optionlabel": "TestTheme", "selected": "true"}]
 
     useEffect(() => {
-        console.log('--_>',checkOSAndAppVersion(),detectUserSystem(),appOSVersion)
         async function loadHomeDir() {
             const home = await homeDir();
             setSystemDefaultHomeDir(home)
@@ -56,7 +56,7 @@ export default function StartWindow({setShowStartScreen}) {
             const path = await open({ directory: true, multiple: false, defaultPath: systemDefaultHomeDir });
             if(!path) return
             setSelectedPath(path)
-            let username = path.split('/')
+            let username = slashSplit(userSystem,path)
             username = username.slice(-1)[0]
             setUserName(username)
         } finally {
@@ -64,8 +64,7 @@ export default function StartWindow({setShowStartScreen}) {
             setUserDirValid('')
         }
     }
-
-
+    // Validation für OS hinzufügen
     const saveUserInfo = () => {
         if(selectedPath) {
             setAppStorage('user','username',userName)
@@ -110,8 +109,10 @@ export default function StartWindow({setShowStartScreen}) {
                     <OptionsEmpty label={'User Name'} sublabel={'Cloned by the selected directory'} >
                         <p className="optionTitle">{userName}</p>
                     </OptionsEmpty>
-                    <OptionsEmpty label={'Oparatingg System'} sublabel={'Autodetected and dependend on the App-Version you downloaded. Change only, when you know what you are doing :)'} >
-                        <p className="optionTitle">{}</p>
+                    <OptionsEmpty label={'Oparatingg System'} sublabel={'Autodetected and dependend on the App-Version you downloaded.'} 
+                        requiered={true} isValid={checkOSAndAppVersion()} requieredText={'The running app version ('+ appOSVersion +') does not match your system'}
+                    >
+                        <p className="optionTitle">{userSystem}</p>
                     </OptionsEmpty>
                     <OptionsEmpty label={'Your DAW?'} sublabel={'If your DAW is listed, you have the option to clean registered plugins later on.'} >
                             <Dropdown optionsId={'select_daw'} options={dawSelectOptions}/>

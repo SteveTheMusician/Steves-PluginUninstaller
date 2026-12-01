@@ -5,11 +5,10 @@ import { useKnowledge } from "../../../utils/KnowledgeProvider";
 import Window from '../../Window/Window'
 import Box from '../../Box/Box';
 import { InputWithButton, OptionsSwitch, OptionsEmpty } from "../../components.import";
-import { Switch, Input } from "../../molecules/molecules.import";
+import { Input } from "../../molecules/molecules.import";
 import { useDialog } from "../../../utils/DialogProvider";
 import Uninstaller from "../../../core/Uninstaller";
 import { setAppStorage } from "../../../core/appStorage";
-import AppStorage from "../../../core/appStorage";
 import { escapeHtml,shortString } from "../../../utils/functionHandlers";
 
 export default function ManualUninstallWindow({selectedNavItem,setSelectedNavItem,setShowUninstallProgressWindow,appStorageObj}) {

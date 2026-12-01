@@ -22,15 +22,3 @@
   --color-icon-default: var(--blue-pale);
   --color-icon-light: var(--blue-pale);  
 }
-
-#app {
-    /* background-image: url("./wallpaper.jpg"); */
-    /* background-repeat: no-repeat; */
-    /* background-size: cover; */
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    padding: 0;
-    margin: 0;
-}

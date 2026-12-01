@@ -3,6 +3,7 @@ import { invoke } from "@tauri-apps/api/core";
 import "./style/App.css";
 import KnowledgeProvider from './utils/KnowledgeProvider'
 import Nav from "./components/Nav/Nav"
+import Titlebar from "./components/TitleBar/TitleBar";
 import { 
   InstalledPluginsWindow, 
   ManualUninstallWindow,
@@ -38,6 +39,7 @@ function App() {
   return (
     <KnowledgeProvider>
       <DialogProvider>
+        <Titlebar />
         <div id="app">
           {showUninstallProgressWindow ? <UninstallProgressWindow /> : null }
           {showStartScreen ? <StartWindow setShowStartScreen={setShowStartScreen}/> : 

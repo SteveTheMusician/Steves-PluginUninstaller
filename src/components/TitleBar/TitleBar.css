@@ -1,0 +1,14 @@
+.titlebar {
+    width: 100%;
+    height: var(--titlebar-height);
+    position: fixed;
+    background-color: var(--color-main);
+    z-index: 900;
+}
+
+*[data-tauri-drag-region] {
+    app-region: drag;
+    background-color:#ffff00;
+    width: 80%;
+    height: 100%;
+}
