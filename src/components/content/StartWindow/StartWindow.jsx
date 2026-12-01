@@ -11,6 +11,7 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { homeDir } from '@tauri-apps/api/path';
 import { setAppStorage } from "../../../core/appStorage";
 import { default_userAlias } from "../../../core/appDefaults";
+import { appOSVersion, detectUserSystem, checkOSAndAppVersion } from "../../../core/userSystem";
 
 export default function StartWindow({setShowStartScreen}) {
 
@@ -28,8 +29,11 @@ export default function StartWindow({setShowStartScreen}) {
     const [userDirValid, setUserDirValid] = useState('')
     const [userName, setUserName] = useState('')
     const dawSelectOptions = [{"optionname":"placeholder","optionlabel": "None", "selected": "true"},{"optionname":"flstudio","optionlabel": "FL Studio"},{"optionname":"cubebase","optionlabel": "Cubebase", "disabled": "true"}]
+    const langSelectOptions = [{"optionname":"en","optionlabel": "English", "selected": "true"},{"optionname":"de","optionlabel": "German"}]
+    const themeSelectOptions = [{"optionname":"test","optionlabel": "TestTheme", "selected": "true"}]
 
     useEffect(() => {
+        console.log('--_>',checkOSAndAppVersion(),detectUserSystem(),appOSVersion)
         async function loadHomeDir() {
             const home = await homeDir();
             setSystemDefaultHomeDir(home)
@@ -85,6 +89,12 @@ export default function StartWindow({setShowStartScreen}) {
                     <p>Please fill all star-marked Options. (*)</p>
                 </Box>
                 <Box>
+                    <OptionsEmpty label={'Language'} sublabel={''} >
+                            <Dropdown optionsId={'select_language'} options={langSelectOptions}/>
+                    </OptionsEmpty>
+                    <OptionsEmpty label={'App Theme'} sublabel={'Just to make you feel more Home <3'} >
+                            <Dropdown optionsId={'select_theme'} options={themeSelectOptions}/>
+                    </OptionsEmpty>
                     <OptionsEmpty label={'User Alias'} sublabel={'Can be a pseudonym, just for the app profile'} >
                         <Input type={'text'} id={''} classes={''}
                             placeholder={'Default Name'} 
@@ -99,6 +109,9 @@ export default function StartWindow({setShowStartScreen}) {
                     </OptionsEmpty>
                     <OptionsEmpty label={'User Name'} sublabel={'Cloned by the selected directory'} >
                         <p className="optionTitle">{userName}</p>
+                    </OptionsEmpty>
+                    <OptionsEmpty label={'Oparatingg System'} sublabel={'Autodetected and dependend on the App-Version you downloaded. Change only, when you know what you are doing :)'} >
+                        <p className="optionTitle">{}</p>
                     </OptionsEmpty>
                     <OptionsEmpty label={'Your DAW?'} sublabel={'If your DAW is listed, you have the option to clean registered plugins later on.'} >
                             <Dropdown optionsId={'select_daw'} options={dawSelectOptions}/>
