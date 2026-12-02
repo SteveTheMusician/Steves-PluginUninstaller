@@ -32,7 +32,6 @@
 }
 
 .titlebar-buttonContainer button:active {
-    transform: translateY(10px);
     box-shadow: none;
 }
 
@@ -55,9 +54,16 @@
     order: 2;
 }
 
+.titlebar-buttonContainer #minimizeTitlebar:active {
+    transform: translateY(4px);
+}
 
 #fullsizeTitlebar:hover {
     fill: var(--color-highlight);
+}
+
+.titlebar-buttonContainer #fullsizeTitlebar:active {
+    transform: scale(1.2);
 }
 
 .titlebar-macos #fullsizeTitlebar {
@@ -70,4 +76,8 @@
 
 .titlebar-macos #closeTitlebar {
     order: 1;
+}
+
+.titlebar-buttonContainer #closeTitlebar:active {
+    transform: scale(0.6);
 }
