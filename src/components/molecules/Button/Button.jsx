@@ -2,13 +2,14 @@ import './Button.css'
 import classNames from 'classnames';
 import Icon from '../../Icon/Icon';
 
-export default function Button({id,value,classes,title,onClick,icon,onlyIcon,disabled,children}) {
+export default function Button({id,value,classes,title,onClick,icon,onlyIcon,iconSize,disabled,children}) {
 
     return (
         <button id={id} onClick={onClick}
-            className={classNames('flex', classes)} value={value} disabled={disabled}
+            className={classNames('flex', onlyIcon? 'button-onlyIcon': null, classes)} value={value} disabled={disabled}
             title={title}>
-            {onlyIcon ? <Icon name={icon} color="" size={24} /> : children}
+            { icon ? <Icon name={icon} color="" size={iconSize??24} /> : null }
+            {onlyIcon ? null : children}
         </button>
     );
 }

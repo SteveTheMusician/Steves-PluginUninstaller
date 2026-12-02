@@ -4,11 +4,70 @@
     position: fixed;
     background-color: var(--color-main);
     z-index: 900;
+    justify-content: space-between;
 }
 
 *[data-tauri-drag-region] {
     app-region: drag;
-    background-color:#ffff00;
-    width: 80%;
+    background-color: var(--color-main);
+    width: -webkit-fill-available;
     height: 100%;
+    transition: var(--transition-default);
+    -webkit-mask-image: linear-gradient(90deg, black, transparent);
+    mask-image: linear-gradient(90deg, black, transparent);
+}
+
+*[data-tauri-drag-region]:hover {
+    background-color: var(--color-highlight);
+
+}
+
+.titlebar-buttonContainer button {
+    box-shadow: none;
+    border-radius: 0px;
+}
+
+.titlebar-buttonContainer button:hover {
+    transform: scale(0.9);
+}
+
+.titlebar-buttonContainer button:active {
+    transform: translateY(10px);
+    box-shadow: none;
+}
+
+
+.titlebar-macos .titlebar-buttonContainer {
+    order: 1;
+}
+
+.titlebar-macos *[data-tauri-drag-region] {
+    order: 2;
+    -webkit-mask-image: linear-gradient(-90deg, black, transparent);
+    mask-image: linear-gradient(-90deg, black, transparent);
+}
+
+#minimizeTitlebar:hover {
+    fill: var(--color-highlight);
+}
+
+.titlebar-macos #minimizeTitlebar {
+    order: 2;
+}
+
+
+#fullsizeTitlebar:hover {
+    fill: var(--color-highlight);
+}
+
+.titlebar-macos #fullsizeTitlebar {
+    order: 3;
+}
+
+#closeTitlebar:hover {
+    fill: var(--color-close);
+}
+
+.titlebar-macos #closeTitlebar {
+    order: 1;
 }

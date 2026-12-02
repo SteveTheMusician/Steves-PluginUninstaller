@@ -41,3 +41,7 @@ button:hover {
     background-color: var(--color-none);
     color: var(--color-close);
 }
+
+.button-onlyIcon {
+    padding: 12px;
+}
