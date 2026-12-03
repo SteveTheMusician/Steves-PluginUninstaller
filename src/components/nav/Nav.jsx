@@ -1,9 +1,9 @@
-
-import { useState } from "react";
+import './Nav.css'
+import classNames from "classnames";
 import Tab from "../molecules/Tab/Tab";
 import { setAppStorage} from "../../core/appStorage";
 
-export default function Nav({selectedNavItem,setSelectedNavItem}) {
+export default function Nav({selectedNavItem,setSelectedNavItem, scrolled}) {
 
     const tabButtonArray = [{key: "tab_installedplugins", label:"Installed Plugins",icon:"",onlyIcon:false, noBackground:false}, 
         {key: "tab_manualuninstall", label:"Manual Uninstall",icon:"",onlyIcon:false,noBackground:false}, 
@@ -14,7 +14,7 @@ export default function Nav({selectedNavItem,setSelectedNavItem}) {
     //const [activeTab, setActiveTab] = useState("Installed Plugins");
 
     return(
-    <nav className="dFlex">
+    <nav className={classNames("dFlex",scrolled? 'nav-scroll':null)}>
         {/* <div className="logo-container flex"> */}
             {/* <img src="/tauri.svg" className="appLogo" alt="App Logo" /> */}
         {/* </div> */}

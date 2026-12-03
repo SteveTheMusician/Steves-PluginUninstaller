@@ -1,3 +1,4 @@
+export const appOSVersion = "Windows"
 export const default_selectedTab = "tab_installedplugins"
 export const appDefaultStorageObj = {
     "inf":{

@@ -1,4 +1,4 @@
-export const appOSVersion = "Mac OS"
+import { appOSVersion } from "./appDefaults";
 export const detectUserSystem = () => {
     const platform = navigator.platform.toLowerCase();
     if (platform.indexOf("win") !== -1) {

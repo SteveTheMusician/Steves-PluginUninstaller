@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import "./style/App.css";
 import KnowledgeProvider from './utils/KnowledgeProvider'
@@ -21,6 +21,8 @@ function App() {
   const [showUninstallProgressWindow, setShowUninstallProgressWindow] = useState(false)
   const [appStorageObj, setAppStorageObj] = useState()
   const [showStartScreen, setShowStartScreen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false);
+  const scrollerRef = useRef(null);
 
   useEffect( () => {
     async function loadStorage() {
@@ -35,17 +37,17 @@ function App() {
       loadStorage()
     }
   },[])
-  
+
   return (
     <KnowledgeProvider>
       <DialogProvider>
         <Titlebar />
-        <div id="app">
+        <div id="app" >
           {showUninstallProgressWindow ? <UninstallProgressWindow /> : null }
           {showStartScreen ? <StartWindow setShowStartScreen={setShowStartScreen}/> : 
             <>
-              <Nav selectedNavItem={selectedNavItem} setSelectedNavItem={setSelectedNavItem} />
-              <main>
+              <Nav selectedNavItem={selectedNavItem} setSelectedNavItem={setSelectedNavItem} scrolled={isScrolled}/>
+              <main onScroll={(e) => setIsScrolled(e.currentTarget.scrollTop > 20)}>
                 <InstalledPluginsWindow selectedNavItem={selectedNavItem} setSelectedNavItem={setSelectedNavItem} 
                   setShowUninstallProgressWindow={setShowUninstallProgressWindow} 
                   appStorageObj={appStorageObj}

@@ -5,6 +5,8 @@
     background-color: var(--color-main);
     z-index: 900;
     justify-content: space-between;
+    box-shadow: 0px 4px 12px #00000000;
+    transition: var(--transition-default);
 }
 
 *[data-tauri-drag-region] {

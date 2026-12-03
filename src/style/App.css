@@ -17,6 +17,11 @@
   color: var(--color-font);
 }
 
+#root {
+  justify-content: center;
+  display: flex;
+}
+
 #app {
   height: calc(100% - var(--titlebar-height));
   width: 100%;
@@ -24,6 +29,8 @@
   padding: 0;
   margin: 0;
   position:absolute;
+  max-width: 1200px;
+  z-index: 800;
 }
 
 /* div ::-webkit-scrollbar { */
@@ -72,7 +79,8 @@ main {
   height: calc(100% - 90px);
   position: absolute;
   top: 90px;
-  overflow: hidden;
+  /* overflow: hidden; */
+  overflow-y: scroll;
 }
 
 svg {
@@ -116,7 +124,7 @@ svg {
   padding: 12px;
   /* margin: 24px; */
   border-radius: var(--border-radius-default);
-  overflow-y: scroll;
+  /* overflow-y: scroll; */
 }
 
 .appWindow {

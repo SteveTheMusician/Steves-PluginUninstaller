@@ -10,8 +10,8 @@ import { useDialog } from "../../../utils/DialogProvider";
 import { open } from '@tauri-apps/plugin-dialog';
 import { homeDir } from '@tauri-apps/api/path';
 import { setAppStorage } from "../../../core/appStorage";
-import { default_userAlias } from "../../../core/appDefaults";
-import { appOSVersion, detectUserSystem, checkOSAndAppVersion,userSystem } from "../../../core/userSystem";
+import { default_userAlias, appOSVersion } from "../../../core/appDefaults";
+import { detectUserSystem, checkOSAndAppVersion,userSystem } from "../../../core/userSystem";
 import { slashSplit } from "../../../utils/functionHandlers";
 
 export default function StartWindow({setShowStartScreen}) {

@@ -1,0 +1,9 @@
+
+nav {
+    box-shadow: 0px 4px 16px #00000000;
+    transition: var(--transition-default);
+}
+
+nav.nav-scroll {
+    box-shadow: 0px 4px 16px #00000033;
+}
