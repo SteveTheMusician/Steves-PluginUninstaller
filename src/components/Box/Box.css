@@ -2,7 +2,7 @@
   padding: 24px;
   /* outline: 1px solid var(--color-third); */
   border-radius: var(--border-radius-small);
-  background-color: var(--color-third);
+  background-color: var(--color-boxbackground);
   opacity: 1;
   transition: var(--transition-default);
 }

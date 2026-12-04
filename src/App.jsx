@@ -42,7 +42,7 @@ function App() {
     <KnowledgeProvider>
       <DialogProvider>
         <Titlebar />
-        <div id="app" >
+        <div id="app">
           {showUninstallProgressWindow ? <UninstallProgressWindow /> : null }
           {showStartScreen ? <StartWindow setShowStartScreen={setShowStartScreen}/> : 
             <>

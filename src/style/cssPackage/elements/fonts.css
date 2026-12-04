@@ -2,14 +2,19 @@ h1 {
     margin-block-start: 0;
     margin-block-end: 0;
     user-select: none;
+    color: var(--color-font-headline);
 }
 
 h2,h3 {
     margin-block-start: 0;
     margin-block-end: 0;
     user-select: none;
+    color: var(--color-font-headline);
 }
 
 p, pre {
     user-select: none;
+    margin-block-start: 0em;
+    margin-block-end: 0em;
+    color: var(--color-font);
 }

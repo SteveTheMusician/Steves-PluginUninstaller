@@ -1,24 +1,26 @@
 :root{
   /* color palette from var/colors-default.css  */
   /* theme colors */
-  --color-main: #f4f4f4;
-  --color-second: #f5f5f5;
+  --color-main: #19191b;
+  --color-second: #2e2e30;
   --color-third: #f5f5f5;
   --color-darker: #010e12;
-  --color-highlight: #ade0e8;
+  --color-highlight: #B2F64C;
   --color-active: #00eaff;
   --color-edit: var(--lightyellow);
   --color-disabled: var(--color-third);
   --color-close: #e37d4a;
   --color-warning: #daff1f;
   /* Font colors */
-  --color-font: #121212;
+  --color-font: #020202;
   --color-font-navigation: var(--color-font-second);
-  --color-font-headline: #2f2f2f;
+  --color-font-headline: #020202;
   --color-font-second: var(--lightgray-a);
   --color-font-headlabel:#2a5f69;
   --color-font-subtext: #8a8f8f;
   /* Icon colors */
   --color-icon-default: var(--blue-pale);
   --color-icon-light: var(--blue-pale);  
+  /* Elements */
+  --color-boxbackground: var(--color-main);
 }

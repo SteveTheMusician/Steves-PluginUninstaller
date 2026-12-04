@@ -5,4 +5,8 @@
     --border-radius-small: 12px;
     --border-radius-round: 48px;
     --titlebar-height: 48px;
+    --space-xs: 6px;
+    --space-small: 12px;
+    --space-default: 24px;
+    --space-big: 48px;
 }

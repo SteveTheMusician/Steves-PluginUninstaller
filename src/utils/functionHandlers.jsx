@@ -1,3 +1,5 @@
+import { useCallback, useRef } from "react";
+
 export function escapeHtml(string) {
   return string.replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

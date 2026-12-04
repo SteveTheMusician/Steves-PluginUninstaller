@@ -6,12 +6,11 @@ import Window from '../../Window/Window'
 import Box from '../../Box/Box';
 import { ButtonFolder, OptionsSwitch, OptionsEmpty } from "../../components.import";
 import { Input,Button, Dropdown } from "../../molecules/molecules.import";
-import { useDialog } from "../../../utils/DialogProvider";
 import { open } from '@tauri-apps/plugin-dialog';
 import { homeDir } from '@tauri-apps/api/path';
 import { setAppStorage } from "../../../core/appStorage";
 import { default_userAlias, appOSVersion } from "../../../core/appDefaults";
-import { detectUserSystem, checkOSAndAppVersion,userSystem } from "../../../core/userSystem";
+import { checkOSAndAppVersion,userSystem } from "../../../core/userSystem";
 import { slashSplit } from "../../../utils/functionHandlers";
 
 export default function StartWindow({setShowStartScreen}) {
@@ -29,6 +28,7 @@ export default function StartWindow({setShowStartScreen}) {
     const [systemDefaultHomeDir, setSystemDefaultHomeDir] = useState(null)
     const [userDirValid, setUserDirValid] = useState('')
     const [userName, setUserName] = useState('')
+    const [osValid, setOsValid] = useState(() => checkOSAndAppVersion());
     const dawSelectOptions = [{"optionname":"placeholder","optionlabel": "None", "selected": "true"},{"optionname":"flstudio","optionlabel": "FL Studio"},{"optionname":"cubebase","optionlabel": "Cubebase", "disabled": "true"}]
     const langSelectOptions = [{"optionname":"en","optionlabel": "English", "selected": "true"},{"optionname":"de","optionlabel": "German"}]
     const themeSelectOptions = [{"optionname":"test","optionlabel": "TestTheme", "selected": "true"}]
@@ -45,6 +45,7 @@ export default function StartWindow({setShowStartScreen}) {
         if(userHomeAppStorage !== '') {
             setSelectedPath(userHomeAppStorage)
         }
+        checkOSAndAppVersion()
     },[])
 
     const changeUserAlias = (e) => {
@@ -64,17 +65,32 @@ export default function StartWindow({setShowStartScreen}) {
             setUserDirValid('')
         }
     }
-    // Validation für OS hinzufügen
-    const saveUserInfo = () => {
-        if(selectedPath) {
-            setAppStorage('user','username',userName)
-            setAppStorage('user','userhome',selectedPath)
-            setAppStorage('user','useralias',userAlias ?? default_userAlias)
-            setShowStartScreen(false)
-        } else {
-            setUserDirValid(false)
-            return
+    //validation and save functions
+    const validateUserInfo = () => {
+        const errors = {};
+        if (!selectedPath) {
+            errors.userDir = 'Please select your home Directory';
         }
+        if (!checkOSAndAppVersion()) {
+            errors.os = 'The running app version (' + appOSVersion + ') does not match your system';
+        }
+        return errors;
+    }
+
+    const saveUserInfo = () => {
+        const errors = validateUserInfo();
+        setUserDirValid(errors.userDir ? {'valid': false, 'text': errors.userDir} : '');
+        setOsValid(errors.os ? {'valid': false, 'text': errors.os} : '');
+
+        if (Object.keys(errors).length > 0) {
+            console.error('Start screen validation error | ',errors);
+            return;
+        }
+
+        setAppStorage('user','username',userName)
+        setAppStorage('user','userhome',selectedPath)
+        setAppStorage('user','useralias',userAlias ?? default_userAlias)
+        setShowStartScreen(false)
     }
     
     return (
@@ -102,7 +118,7 @@ export default function StartWindow({setShowStartScreen}) {
                         />
                     </OptionsEmpty>
                     <OptionsEmpty label={'User Directory (PC)'} sublabel={'This folder is importand to remove installed plugins on your computer'} 
-                        requiered={true} isValid={userDirValid} requieredText={'Please select your home Directory'}
+                        requiered={true} isValid={userDirValid.valid} requieredText={userDirValid.text}
                     >
                         <ButtonFolder id={'selectUserDirectory'} label={selectedPath} onClick={handleFolderSelect} disabled={selectPathLoading} title={selectedPath} value={selectedPath}>Select</ButtonFolder>
                     </OptionsEmpty>
@@ -110,7 +126,7 @@ export default function StartWindow({setShowStartScreen}) {
                         <p className="optionTitle">{userName}</p>
                     </OptionsEmpty>
                     <OptionsEmpty label={'Oparatingg System'} sublabel={'Autodetected and dependend on the App-Version you downloaded.'} 
-                        requiered={true} isValid={checkOSAndAppVersion()} requieredText={'The running app version ('+ appOSVersion +') does not match your system'}
+                        requiered={true} isValid={osValid.valid} requieredText={osValid.text}
                     >
                         <p className="optionTitle">{userSystem}</p>
                     </OptionsEmpty>

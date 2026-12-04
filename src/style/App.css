@@ -1,6 +1,6 @@
 @import url('cssPackage/importCssPackage.css');
-@import url('themes/default/default.css');
-@import url('var/colors-default.css');
+@import url('themes/solariswhite/solariswhite.css');
+/* @import url('var/colors-default.css'); */
 @import url('var/var.css');
 
 :root {
@@ -31,15 +31,8 @@
   position:absolute;
   max-width: 1200px;
   z-index: 800;
-}
-
-/* div ::-webkit-scrollbar { */
-  /* display: none; */
-/* } */
-
-p {
-  margin-block-start: 0em;
-  margin-block-end: 0em;
+  /* scrollbar-width: 10px; */
+  
 }
 
 input {
@@ -105,7 +98,7 @@ svg {
 
 .text-requieredError {
   font-size: 12px;
-  color: var(--color-close);
+  color: var(--color-error);
 }
 
 .navTabs-container {
@@ -124,7 +117,7 @@ svg {
   padding: 12px;
   /* margin: 24px; */
   border-radius: var(--border-radius-default);
-  /* overflow-y: scroll; */
+  overflow-y: scroll;
 }
 
 .appWindow {
